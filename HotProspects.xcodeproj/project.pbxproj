@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		F150DF122F9F1AB20038A266 /* HotProspects.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HotProspects.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F150DF122F9F1AB20038A266 /* HotProspects.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = HotProspects.app; path = "/Users/ra1z/SwiftUI/HotProspects/build/Debug-iphoneos/HotProspects.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,16 +33,7 @@
 			isa = PBXGroup;
 			children = (
 				F150DF142F9F1AB20038A266 /* HotProspects */,
-				F150DF132F9F1AB20038A266 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		F150DF132F9F1AB20038A266 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F150DF122F9F1AB20038A266 /* HotProspects.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,7 +86,7 @@
 			mainGroup = F150DF092F9F1AB20038A266;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = F150DF132F9F1AB20038A266 /* Products */;
+			productRefGroup = F150DF092F9F1AB20038A266;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
