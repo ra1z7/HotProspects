@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F1DB14612FA757DC008B21F0 /* SamplePackage in Frameworks */ = {isa = PBXBuildFile; productRef = F1DB14602FA757DC008B21F0 /* SamplePackage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		F150DF432FA10D060038A266 /* HotProspects.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HotProspects.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1DB14612FA757DC008B21F0 /* SamplePackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,6 +62,7 @@
 			);
 			name = HotProspects;
 			packageProductDependencies = (
+				F1DB14602FA757DC008B21F0 /* SamplePackage */,
 			);
 			productName = HotProspects;
 			productReference = F150DF432FA10D060038A266 /* HotProspects.app */;
@@ -86,6 +92,9 @@
 			);
 			mainGroup = F150DF092F9F1AB20038A266;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F1DB145F2FA757DC008B21F0 /* XCRemoteSwiftPackageReference "SamplePackage" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F150DF092F9F1AB20038A266;
 			projectDirPath = "";
@@ -324,6 +333,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F1DB145F2FA757DC008B21F0 /* XCRemoteSwiftPackageReference "SamplePackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/twostraws/SamplePackage";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F1DB14602FA757DC008B21F0 /* SamplePackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1DB145F2FA757DC008B21F0 /* XCRemoteSwiftPackageReference "SamplePackage" */;
+			productName = SamplePackage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F150DF0A2F9F1AB20038A266 /* Project object */;
 }
