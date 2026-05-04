@@ -31,7 +31,14 @@ struct ProspectsView: View {
 
     var body: some View {
         NavigationStack {
-            Text("People Count: \(prospects.count)")
+            List(prospects) { prospect in
+                VStack(alignment: .leading) {
+                    Text(prospect.name)
+                        .font(.headline)
+                    Text(prospect.emailAddress)
+                        .foregroundStyle(.secondary)
+                }
+            }
                 .navigationTitle(navTitle)
                 .toolbar {
                     Button("Add Sample Prospect", systemImage: "qrcode.viewfinder") {
