@@ -5,6 +5,7 @@
 //  Created by Purnaman Rai (College) on 04/05/2026.
 //
 
+import SwiftData
 import SwiftUI
 
 struct ProspectsView: View {
@@ -13,6 +14,9 @@ struct ProspectsView: View {
     }
 
     let filter: FilterType
+
+    @Environment(\.modelContext) var modelContext
+    @Query(sort: \Prospect.name) var prospects: [Prospect]
 
     var navTitle: String {
         switch filter {
@@ -27,16 +31,22 @@ struct ProspectsView: View {
 
     var body: some View {
         NavigationStack {
-            Text("Hello, World!")
+            Text("People Count: \(prospects.count)")
                 .navigationTitle(navTitle)
+                .toolbar {
+                    Button("Add Sample Prospect", systemImage: "qrcode.viewfinder") {
+                        let samplerProspect = Prospect(
+                            name: "Purnaman Rai",
+                            emailAddress: "purnamaanrai7@gmail.com"
+                        )
+                        modelContext.insert(samplerProspect)
+                    }
+                }
         }
-    }
-
-    init(filter: FilterType = .none) {
-        self.filter = filter
     }
 }
 
 #Preview {
-    ProspectsView()
+    ProspectsView(filter: .none)
+        .modelContainer(for: Prospect.self)
 }

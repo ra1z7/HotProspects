@@ -5,6 +5,7 @@
 //  Created by Purnaman Rai (College) on 27/04/2026.
 //
 
+import SwiftData
 import SwiftUI
 
 struct ContentView: View {
@@ -35,4 +36,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(for: Prospect.self)
 }
