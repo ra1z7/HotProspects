@@ -21,6 +21,7 @@ struct ProspectsView: View {
     @Query(sort: \Prospect.name) var prospects: [Prospect]
     
     @State private var isShowingScanner = false
+    @State private var selectedProspects = Set<Prospect>()
     
     var navTitle: String {
         switch filter {
@@ -35,7 +36,7 @@ struct ProspectsView: View {
     
     var body: some View {
         NavigationStack {
-            List(prospects) { prospect in
+            List(prospects, selection: $selectedProspects) { prospect in
                 VStack(alignment: .leading) {
                     Text(prospect.name)
                         .font(.headline)
@@ -43,23 +44,47 @@ struct ProspectsView: View {
                         .foregroundStyle(.secondary)
                 }
                 .swipeActions {
+                    // Make sure and add this first in the list of buttons, so that it automatically gets the "swipe fully to activate" functionality
+                    Button("Delete", systemImage: "trash", role: .destructive) {
+                        withAnimation {
+                            modelContext.delete(prospect)
+                        }
+                    } // When used by itself, the regular swipe to delete action uses the word "Delete" rather than a trash icon, but when used alongside other swipe actions Apple prefers to add the icon to avoid mixing icons and words.
+                    
                     if prospect.isContacted {
                         Button("Mark Uncontacted", systemImage: "person.crop.circle.badge.xmark") {
-                            prospect.isContacted = false
+                            withAnimation {
+                                prospect.isContacted = false
+                            }
                         }
                         .tint(.blue)
                     } else {
                         Button("Mark Contacted", systemImage: "person.crop.circle.badge.checkmark") {
-                            prospect.isContacted = true
+                            withAnimation {
+                                prospect.isContacted = true
+                            }
                         }
                         .tint(.green)
                     }
                 }
+                .tag(prospect) // To help SwiftUI understand that each row in our List corresponds to a single prospect
             }
             .navigationTitle(navTitle)
             .toolbar {
-                Button("Scan QR Code", systemImage: "qrcode.viewfinder") {
-                    isShowingScanner = true
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Scan QR Code", systemImage: "qrcode.viewfinder") {
+                        isShowingScanner = true
+                    }
+                }
+                
+                if !selectedProspects.isEmpty {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("Delete Selected", action: deleteMultiple)
+                    }
                 }
             }
             .sheet(isPresented: $isShowingScanner) {
@@ -93,6 +118,12 @@ struct ProspectsView: View {
             modelContext.insert(newProspect)
         case .failure(let error):
             print("Scanning failed: \(error.localizedDescription)")
+        }
+    }
+    
+    func deleteMultiple() {
+        for prospect in selectedProspects {
+            modelContext.delete(prospect)
         }
     }
 }
