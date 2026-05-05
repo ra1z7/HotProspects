@@ -42,6 +42,7 @@ struct MeView: View {
                             .interpolation(.none)
                             .resizable()
                             .scaledToFit()
+                            .clipShape(.rect(cornerRadius: 10))
                     }
                 }
                 
