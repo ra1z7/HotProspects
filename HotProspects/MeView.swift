@@ -12,6 +12,8 @@ struct MeView: View {
     @AppStorage("name") private var name = ""
     @AppStorage("emailAddress") private var emailAddress = ""
     
+    @State private var qrCodeUIImage = UIImage()
+    
     let ciContext = CIContext()
     let qrCodeFilter = CIFilter.qrCodeGenerator()
     
@@ -36,19 +38,32 @@ struct MeView: View {
                         )
                         .frame(height: 300)
                     } else {
-                        let details = "\(name)\n\(emailAddress)"
-                        
-                        Image(uiImage: generateQRcode(from: details))
+                        Image(uiImage: qrCodeUIImage)
                             .interpolation(.none)
                             .resizable()
                             .scaledToFit()
                             .clipShape(.rect(cornerRadius: 10))
+                            .contextMenu {
+                                let qrCodeImage = Image(uiImage: qrCodeUIImage)
+                                
+                                ShareLink(
+                                    item: qrCodeImage,
+                                    preview: SharePreview("My QR Code", image: qrCodeImage)
+                                )
+                            }
                     }
                 }
                 
             }
             .navigationTitle("Me")
+            .onAppear(perform: updateQRCode)
+            .onChange(of: name, updateQRCode)
+            .onChange(of: emailAddress, updateQRCode)
         }
+    }
+    
+    func updateQRCode() {
+        qrCodeUIImage = generateQRcode(from: "\(name)\n\(emailAddress)")
     }
     
     func generateQRcode(from string: String) -> UIImage {
