@@ -38,26 +38,27 @@ struct ProspectsView: View {
     var body: some View {
         NavigationStack {
             List(prospects, selection: $selectedProspects) { prospect in
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(prospect.name)
-                            .font(.headline)
-                        Text(prospect.emailAddress)
-                            .foregroundStyle(.secondary)
-                    }
-                    
-                    Spacer()
-                    
-                    if filter == .none { // Show only in Everyone tab
-                        let iconName = prospect.isContacted ? "person.crop.circle.badge.checkmark" : "person.crop.circle.badge.xmark"
-                        let iconColor = prospect.isContacted ? Color.green : Color.gray
+                NavigationLink {
+                    ProspectEditView(prospect: prospect)
+                } label: {
+                    HStack(spacing: 16) {
+                        if filter == .none { // Show only in Everyone tab
+                            let iconName = prospect.isContacted ? "person.crop.circle.badge.checkmark" : "person.crop.circle.badge.xmark"
+                            let iconColor = prospect.isContacted ? Color.green : Color.gray
+                            
+                            Image(systemName: iconName)
+                                .font(.title)
+                                .foregroundStyle(iconColor)
+                            // Animate when marked
+                                .contentTransition(.symbolEffect)
+                        }
                         
-                        Image(systemName: iconName)
-                            .font(.title)
-                            .foregroundStyle(iconColor)
-                        // Animate when marked
-                            .animation(.default, value: prospect)
-                            .contentTransition(.symbolEffect)
+                        VStack(alignment: .leading) {
+                            Text(prospect.name)
+                                .font(.headline)
+                            Text(prospect.emailAddress)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 .swipeActions {
@@ -70,14 +71,16 @@ struct ProspectsView: View {
                     
                     if prospect.isContacted {
                         Button("Mark Uncontacted", systemImage: "person.crop.circle.badge.xmark") {
-                            withAnimation {
+                            Task {
+                                try? await Task.sleep(for: .milliseconds(500))
                                 prospect.isContacted = false
                             }
                         }
                         .tint(.blue)
                     } else {
                         Button("Mark Contacted", systemImage: "person.crop.circle.badge.checkmark") {
-                            withAnimation {
+                            Task {
+                                try? await Task.sleep(for: .milliseconds(500))
                                 prospect.isContacted = true
                             }
                         }
@@ -89,7 +92,7 @@ struct ProspectsView: View {
                         .tint(.orange)
                     }
                 }
-                .tag(prospect) // To help SwiftUI understand that each row in our List corresponds to a single prospect
+                .tag(prospect) // To help SwiftUI understand that each row in our List corresponds to a single prospect. The tag must be applied to the top-level row view (the NavigationLink itself) so the list can associate each row with its identifier.
             }
             .navigationTitle(navTitle)
             .toolbar {

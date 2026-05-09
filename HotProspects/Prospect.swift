@@ -18,4 +18,6 @@ class Prospect {
         self.emailAddress = emailAddress
         self.isContacted = isContacted
     }
+    
+    static let example = Prospect(name: "Alice", emailAddress: "alice@example.com")
 }
