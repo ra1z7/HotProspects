@@ -38,11 +38,27 @@ struct ProspectsView: View {
     var body: some View {
         NavigationStack {
             List(prospects, selection: $selectedProspects) { prospect in
-                VStack(alignment: .leading) {
-                    Text(prospect.name)
-                        .font(.headline)
-                    Text(prospect.emailAddress)
-                        .foregroundStyle(.secondary)
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(prospect.name)
+                            .font(.headline)
+                        Text(prospect.emailAddress)
+                            .foregroundStyle(.secondary)
+                    }
+                    
+                    Spacer()
+                    
+                    if filter == .none { // Show only in Everyone tab
+                        let iconName = prospect.isContacted ? "person.crop.circle.badge.checkmark" : "person.crop.circle.badge.xmark"
+                        let iconColor = prospect.isContacted ? Color.green : Color.gray
+                        
+                        Image(systemName: iconName)
+                            .font(.title)
+                            .foregroundStyle(iconColor)
+                        // Animate when marked
+                            .animation(.default, value: prospect)
+                            .contentTransition(.symbolEffect)
+                    }
                 }
                 .swipeActions {
                     // Make sure and add this first in the list of buttons, so that it automatically gets the "swipe fully to activate" functionality
