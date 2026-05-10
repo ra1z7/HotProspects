@@ -131,6 +131,18 @@ struct ProspectsView: View {
                     Button("Scan QR Code", systemImage: "qrcode.viewfinder") {
                         isShowingScanner = true
                     }
+                    
+                    Button("Add Sample", systemImage: "person.crop.circle.badge.questionmark") {
+                        let sampleData = generateSampleData()
+                        let details = sampleData.components(separatedBy: "\n")
+                        
+                        let newProspect = Prospect(
+                            name: details[0],
+                            emailAddress: details[1]
+                        )
+                        
+                        modelContext.insert(newProspect)
+                    }
                 }
                 
                 if !selectedProspects.isEmpty {
