@@ -13,15 +13,15 @@ class Prospect {
     var name: String
     var emailAddress: String
     var isContacted: Bool
-    var dateAdded: Date
-
+    var dateAdded: Date = Date()  // This gives SwiftData a default to use during migration for existing records.
+    
     init(name: String, emailAddress: String, isContacted: Bool = false) {
         self.name = name
         self.emailAddress = emailAddress
         self.isContacted = isContacted
         self.dateAdded = .now
     }
-
+    
     static let example = Prospect(
         name: "Alice",
         emailAddress: "alice@example.com"
