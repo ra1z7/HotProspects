@@ -109,6 +109,10 @@ struct ProspectsView: View {
                 .tag(prospect)  // To help SwiftUI understand that each row in our List corresponds to a single prospect. The tag must be applied to the top-level row view (the NavigationLink itself) so the list can associate each row with its identifier.
             }
             .navigationTitle(navTitle)
+            .onAppear {
+                // Tapping a NavigationLink inside a List(selection:) unintentionally adds that row to the selection set. Clearing it on appear fixes the unintentional selection that would otherwise show "Delete Selected" after navigating back.
+                selectedProspects.removeAll()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     EditButton()
